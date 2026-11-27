@@ -60,7 +60,8 @@ Model weights are not included because they were trained on it. Code licence: [t
 [to be added after the paper is posted]
 
 ## Contributors
-[Deepali Banka, Soumistha Bhuyan, Suvarna Bhatnagar]
+Deepali Banka, Soumistha Bhuyan, Suvarna Bhatnagar
+
 Paths in the notebook point to Google Drive and need editing for your setup.
 
 ## Licence
