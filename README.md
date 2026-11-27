@@ -31,13 +31,9 @@ Chance is 25%; always predicting neutral gives 35.4%. Confidence intervals: Wils
 
 | Finding | Evidence |
 |---|---|
-| Non-adaptive accuracy under attack is inflated | Noise-only defence: 46.6% under the non-adaptive PGD-10, 26.3% [23.7, 29.0] under adaptive EoT-PGD (K = 10, 30 steps). Difference -20.4 points, dialog-bootstrap 95% CI [-23.2, -17.9]. |
-| Under adaptive attack the noise-only defence is at chance | 26.3% against chance 25% and a majority-class rate of 35.4%. |
-| The attack behaves sensibly | Noise-only accuracy under EoT falls steadily with epsilon: 47.0 / 45.2 / 39.8 at ε = 0.001 / 0.002 / 0.004, then 26.3% at 0.008. |
-| The purifier is not better than noise | Under comparable adaptive attack the purifier and the noise-only control are not separable, and both are at or below the majority-class rate. The purifier's predictions are heavily concentrated on one class (about 70% sad). [fill the exact purifier numbers from your report tables] |
-| Improving the purifier did not work | Fine-tuning it with an emotion-consistency loss (two variants, success criterion fixed in advance) did not beat the noise-only control. All variants are reported in the notebook. |
-| Adversarial training did not work either | Two recipes. The first collapsed. With batch-norm frozen during training the second reached 51.1% clean accuracy, but the worst case over all attacks at ε = 0.008 was 0.6%. Both are reported as failed baselines. |
-| Replication on a second session | [pending: held-out Session 2, base classifier, noise-only non-adaptive and adaptive results] |
+| Non-adaptive accuracy under attack is inflated | Noise-only defence, non-adaptive PGD-10 vs adaptive EoT-PGD (K = 10, 30 steps, ε = 0.008). Session 1: 46.6% to 26.3% [23.7, 29.0], difference -20.4 points, dialog-bootstrap 95% CI [-23.2, -17.9]. Session 2: 43.3% to 8.0% [6.5, 9.8], difference -35.3 points, CI [-41.0, -29.3]. |
+| Under adaptive attack the noise-only defence is at or below chance | Session 1: 26.3%. Session 2: 8.0%. Chance is 25%. Majority-class rate: 35.4% in Session 1 [check the Session 2 value in the R0 output]. The size of the drop differs between sessions. |
+| Replication on a second session | Held-out Session 2 (1,023 clips, 30 dialogs), final-epoch base classifier (no test-set selection). Noise-adapted classifier: clean 54.7%, with noise 48.0%, and the attack aimed at the classifier alone takes it to 0.0% without noise and 43.3% with noise. Adaptive EoT-PGD takes the noise-only defence to 8.0%. Direction replicates; magnitude differs. |
 
 ### Things the reader should know
 - A single strong attack is not enough evidence of robustness. A larger-ε attack that scores *higher* than a smaller-ε attack is a weak attack, and we caught one of our own numbers this way. The notebook includes this monotone check and a per-clip worst case over attacks (valid only for deterministic models).
