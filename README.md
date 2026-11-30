@@ -1,9 +1,7 @@
-# EmoDiffPure: adversarial robustness of speech emotion recognition, and why diffusion purification did not help
+# EmoDiffPure: Adversarial Robustness of Speech Emotion Recognition(SER)
 
-Evaluation code for a speech emotion recognition (SER) classifier on IEMOCAP, defended with a prosody-conditioned
-diffusion purifier. **Headline: the purifier's apparent robustness disappears under adaptive attack, and it is not
-distinguishable from adding plain Gaussian noise. No defence we tested gives meaningful worst-case accuracy.**
-This is an evaluation study with mostly negative results, reported as they came out.
+Evaluation of a speech emotion recognition (SER) classifier on IEMOCAP, defended with a prosody-conditioned
+diffusion purifier. This is an evaluation study with results reported as they came out.
 
 ## What this repo contains
 - `notebooks/01_report_pipeline.ipynb`: the original pipeline: base classifier, DiffWave purifier, joint fine-tuning, first evaluation.
@@ -35,6 +33,9 @@ Chance is 25%; always predicting neutral gives 35.4%. Confidence intervals: Wils
 | Under adaptive attack the noise-only defence is at or below chance | Session 1: 26.3%. Session 2: 8.0%. Chance is 25%. Majority-class rate: 35.4% in Session 1 [check the Session 2 value in the R0 output]. The size of the drop differs between sessions. |
 | Replication on a second session | Held-out Session 2 (1,023 clips, 30 dialogs), final-epoch base classifier (no test-set selection). Noise-adapted classifier: clean 54.7%, with noise 48.0%, and the attack aimed at the classifier alone takes it to 0.0% without noise and 43.3% with noise. Adaptive EoT-PGD takes the noise-only defence to 8.0%. Direction replicates; magnitude differs. |
 
+### Summary
+The purifier's apparent robustness under the standard (non-adaptive) attack disappears once the attacker knows about the defence, and no defence we tested gives meaningful worst-case accuracy at epsilon = 0.008. In the non-adaptive test, a noise-only control scored higher than the purifier (Session 1: 46.6% vs 33.1%). Under adaptive attack, on a 100-clip sample, the two could not be separated. Noise-only falls to or below chance under adaptive attack on both sessions tested, and neither adversarial-training recipe produced a defence.
+
 ### Things the reader should know
 - A single strong attack is not enough evidence of robustness. A larger-ε attack that scores *higher* than a smaller-ε attack is a weak attack, and we caught one of our own numbers this way. The notebook includes this monotone check and a per-clip worst case over attacks (valid only for deterministic models).
 - Accuracy under attack rewards a defence that ignores its input. Always read it next to clean accuracy, chance and the majority-class rate.
@@ -48,17 +49,11 @@ Chance is 25%; always predicting neutral gives 35.4%. Confidence intervals: Wils
 3. Then run the cell you need. Long cells save progress to Drive and resume automatically. Do not change the settings of a half-finished run.
 4. Order for the main experiments: SETUP, N0, N1, N2, N3, N4. Replication: SETUP, R0, R1, R2, R3, R4.
 
-## Data and licence
+## Data licence
 IEMOCAP is distributed by USC under its own licence and is not included here. Obtain it from the owners.
-Model weights are not included because they were trained on it. Code licence: [to be decided].
-
-## Citation
-[to be added after the paper is posted]
+Model weights are not included because they were trained on it. 
 
 ## Contributors
 Deepali Banka, Soumistha Bhuyan, Suvarna Bhatnagar
 
 Paths in the notebook point to Google Drive and need editing for your setup.
-
-## Licence
-To be decided.
