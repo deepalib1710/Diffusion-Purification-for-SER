@@ -1,4 +1,4 @@
-# EmoDiffPure: Adversarial Robustness of Speech Emotion Recognition(SER)
+#Does Diffusion Purification Protect Speech Emotion Recognition? An Adaptive-Attack Evaluation
 
 Evaluation of a speech emotion recognition (SER) classifier on IEMOCAP, defended with a prosody-conditioned
 diffusion purifier. This is an evaluation study with results reported as they came out.
