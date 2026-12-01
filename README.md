@@ -8,7 +8,6 @@ diffusion purifier. This is an evaluation study with results reported as they ca
 - `notebooks/02_paper_experiments.ipynb`: the later experiments: fair noise-only baseline, adaptive attacks, epsilon sweep,
   adversarial-training baseline, replication on a second held-out session. Every training or evaluation cell saves progress and resumes after a Colab reset.
 - `results/figures/`: epsilon-sweep plots.
-- No data and no model weights are included (see "Data licence").
 
 ## How it works (short)
 1. **Classifier.** A CNN (BatchNorm) + BiLSTM + attention network on 4 s, 16 kHz audio, predicting neutral / happy (incl. excited) / sad / angry.
