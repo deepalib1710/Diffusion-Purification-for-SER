@@ -26,12 +26,18 @@ Chance is 25%; always predicting neutral gives 35.4%. Confidence intervals: Wils
 (resampling whole dialogs 2,000 times), because clips inside one dialog are correlated.
 
 ## Results (Session 1, 1,085 test clips)
-
 | Finding | Evidence |
 |---|---|
-| Non-adaptive accuracy under attack is inflated | Noise-only defence, non-adaptive PGD-10 vs adaptive EoT-PGD (K = 10, 30 steps, ε = 0.008). Session 1: 46.6% to 26.3% [23.7, 29.0], difference -20.4 points, dialog-bootstrap 95% CI [-23.2, -17.9]. Session 2: 43.3% to 8.0% [6.5, 9.8], difference -35.3 points, CI [-41.0, -29.3]. |
-| Under adaptive attack the noise-only defence is at or below chance | Session 1: 26.3%. Session 2: 8.0%. Chance is 25%. Majority-class rate: 35.4% in Session 1 [check the Session 2 value in the R0 output]. The size of the drop differs between sessions. |
-| Replication on a second session | Held-out Session 2 (1,023 clips, 30 dialogs), final-epoch base classifier (no test-set selection). Noise-adapted classifier: clean 54.7%, with noise 48.0%, and the attack aimed at the classifier alone takes it to 0.0% without noise and 43.3% with noise. Adaptive EoT-PGD takes the noise-only defence to 8.0%. Direction replicates; magnitude differs. |
+| Non-adaptive accuracy under attack is inflated | Noise-only defence, non-adaptive PGD-10 vs adaptive EoT-PGD (K = 10, 30 steps, ε = 0.008), final-epoch base classifier. Session 1 (retrained): 45.8% to 16.7% [14.6, 19.0], difference -29.1 points, CI [-34.0, -24.7]. Session 2: 43.3% to 8.0% [6.5, 9.8], difference -35.3 points, CI [-41.0, -29.3]. The original Session 1 run (base classifier picked on the test clips) gave 46.6% to 26.3% [23.7, 29.0]. |
+| Under adaptive attack the noise-only defence is below chance | Session 1 (retrained) 16.7%, Session 2 8.0%. Chance is 25%, majority-class rate 35.4%. The original Session 1 run gave 26.3%, so the exact size depends on how the base classifier was trained. |
+| The attack behaves sensibly | Original Session 1 run: noise-only accuracy under EoT falls steadily with epsilon: 47.0 / 45.2 / 39.8 at ε = 0.001 / 0.002 / 0.004, then 26.3% at 0.008. |
+| The purifier is not better than noise | Original Session 1 run, non-adaptive PGD-10, full set: purifier + joint classifier 33.1% (clean 33.4%) vs noise-adapted noise-only 46.6% (clean 49.3%). Noise-only is higher by 13.5 points, CI [+5.0, +21.7]. Under adaptive EoT-PGD (100 clips only, K = 5, 20 steps): purifier 36.0% [27.3, 45.8] vs noise-only 31.0%, difference -5.0 points, CI [-18.0, +7.6], so not separable at this sample size. The purifier's predictions concentrate on one class (70 of 100 are "sad"), and its clean accuracy (33.4%) is below the majority-class rate (35.4%). |
+| Improving the purifier did not work | Fine-tuning it with an emotion-consistency loss (two variants, success criterion fixed in advance) did not beat the noise-only control. All variants are reported in the notebook. |
+| Adversarial training did not work either | Session 1 only, original run. Recipe 1 collapsed: worst case over all attacks 5.0% [3.8, 6.4] at ε = 0.008. Recipe 2 (batch-norm frozen): clean 51.1%, worst case 0.6% [0.3, 1.3]. A single attack at ε = 0.008 gave 26.5% and 21.0% respectively, but accuracy rose with epsilon, so those were weak attacks. Both are failed baselines. |
+| Non-adaptive details on the final-epoch runs | Clean / clean with noise / attack on the classifier alone / attack with noise. Session 1 (retrained): 56.4% / 48.7% / 0.1% / 45.8%. Session 2: 54.7% / 48.0% / 0.0% / 43.3%. |
+| Coverage | The noise-only defence was tested on Sessions 1 and 2 of the five IEMOCAP sessions. The purifier and adversarial training were tested on Session 1 only. Sessions 3 to 5 were not tested. |
+
+Intervals: brackets next to a single accuracy are Wilson 95% intervals. Brackets next to a difference (labelled CI) are dialog-bootstrap 95% intervals.
 
 ### Summary
 The purifier's apparent robustness under the standard (non-adaptive) attack disappears once the attacker knows about the defence, and no defence we tested gives meaningful worst-case accuracy at epsilon = 0.008. In the non-adaptive test, a noise-only control scored higher than the purifier (Session 1: 46.6% vs 33.1%). Under adaptive attack, on a 100-clip sample, the two could not be separated. Noise-only falls to or below chance under adaptive attack on both sessions tested, and neither adversarial-training recipe produced a defence.
