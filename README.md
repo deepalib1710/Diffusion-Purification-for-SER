@@ -29,7 +29,7 @@ Chance is 25%; always predicting neutral gives 35.4%. Confidence intervals: Wils
 
 ### Which runs the table shows
 - **Session 1, original run.** The first experiments, held-out Session 1. The base classifier was the training epoch that scored best on the test clips. This is test-set selection, which makes the numbers a little too good.
-- **Session 1, rerun.** The same Session 1 test clips, with the base classifier retrained from scratch and the final epoch kept, without looking at the test clips. We did this to check how much the original selection mattered.
+- **Session 1, retrained.** The same Session 1 test clips, with the base classifier retrained from scratch and the final epoch kept, without looking at the test clips. We did this to check how much the original selection mattered.
 - **Session 2.** A different pair of speakers held out, trained the same way as the Session 1 rerun (final epoch, no test-set selection).
 
 The Session 1 rerun and Session 2 are the fair comparison. The original Session 1 run is kept for reference and for the experiments (epsilon sweep, purifier comparison, adversarial training) that were only done on it.
