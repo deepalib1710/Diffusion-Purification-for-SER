@@ -1,4 +1,4 @@
-# Does Diffusion Purification Protect Speech Emotion Recognition? An Adaptive-Attack Evaluation
+# Does Diffusion Purification protect Speech Emotion Recognition (SER)? - An adaptive-attack evaluation
 
 Evaluation of a speech emotion recognition (SER) classifier on IEMOCAP, defended with a prosody-conditioned
 diffusion purifier. This is an evaluation study with results reported as they came out.
@@ -37,11 +37,11 @@ Chance is 25%; always predicting neutral gives 35.4%. Confidence intervals: Wils
 The purifier's apparent robustness under the standard (non-adaptive) attack disappears once the attacker knows about the defence, and no defence we tested gives meaningful worst-case accuracy at epsilon = 0.008. In the non-adaptive test, a noise-only control scored higher than the purifier (Session 1: 46.6% vs 33.1%). Under adaptive attack, on a 100-clip sample, the two could not be separated. Noise-only falls to or below chance under adaptive attack on both sessions tested, and neither adversarial-training recipe produced a defence.
 
 ### Things the reader should know
-- A single strong attack is not enough evidence of robustness. A larger-ε attack that scores *higher* than a smaller-ε attack is a weak attack, and we caught one of our own numbers this way. The notebook includes this monotone check and a per-clip worst case over attacks (valid only for deterministic models).
-- Accuracy under attack rewards a defence that ignores its input. Always read it next to clean accuracy, chance and the majority-class rate.
-- In the original Session-1 run, the base classifier was the epoch with the best accuracy on the test session. That is test-set selection and makes clean numbers slightly optimistic. The Session-2 replication uses the final epoch instead.
-- The purifier result comes from one session. Training a second purifier was not done.
-- The adaptive attacks are strong but not proven optimal. Results show we could not break the noise-only defence below chance with this attack, not that no attack could.
+- **One attack number can mislead.** At one point a single attack gave 26.5% for a model that scored only 8 to 11% under weaker attacks. A bigger attack budget can never help the model, so that attack had simply missed its weak spots. We now check for this, and for each clip we report the worst result over several attacks. (This worst-case method only works for models with no randomness.)
+- **A model can score well under attack by ignoring the audio.** A model that always answers "neutral" gets 35.4%. Read every accuracy next to clean accuracy, chance (25%) and that 35.4% figure.
+- **The original Session 1 model was picked using the test clips.** It was the training epoch that scored best on them, which makes its numbers a little too good. The Session 2 replication uses the last epoch instead, so it does not have this problem.
+- **The purifier was tested on one session only.** We did not train a second purifier for another session.
+- **Our attacks may not be the strongest possible.** If a stronger attack exists, the true accuracies would be lower than the ones we report, not higher.
 
 ## How to run (Google Colab, GPU)
 1. Put IEMOCAP and the precomputed HuBERT/F0 features on your Drive and edit the paths at the top of the SETUP cell.
