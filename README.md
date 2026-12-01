@@ -26,6 +26,14 @@ Chance is 25%; always predicting neutral gives 35.4%. Confidence intervals: Wils
 (resampling whole dialogs 2,000 times), because clips inside one dialog are correlated.
 
 ## Results (Session 1, 1,085 test clips)
+
+### Which runs the table shows
+- **Session 1, original run.** The first experiments, held-out Session 1. The base classifier was the training epoch that scored best on the test clips. This is test-set selection, which makes the numbers a little too good.
+- **Session 1, rerun.** The same Session 1 test clips, with the base classifier retrained from scratch and the final epoch kept, without looking at the test clips. We did this to check how much the original selection mattered.
+- **Session 2.** A different pair of speakers held out, trained the same way as the Session 1 rerun (final epoch, no test-set selection).
+
+The Session 1 rerun and Session 2 are the fair comparison. The original Session 1 run is kept for reference and for the experiments (epsilon sweep, purifier comparison, adversarial training) that were only done on it.
+
 | Finding | Evidence |
 |---|---|
 | Non-adaptive accuracy under attack is inflated | Noise-only defence, non-adaptive PGD-10 vs adaptive EoT-PGD (K = 10, 30 steps, ε = 0.008), final-epoch base classifier. Session 1 (retrained): 45.8% to 16.7% [14.6, 19.0], difference -29.1 points, CI [-34.0, -24.7]. Session 2: 43.3% to 8.0% [6.5, 9.8], difference -35.3 points, CI [-41.0, -29.3]. The original Session 1 run (base classifier picked on the test clips) gave 46.6% to 26.3% [23.7, 29.0]. |
