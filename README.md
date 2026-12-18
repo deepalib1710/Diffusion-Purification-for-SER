@@ -66,7 +66,3 @@ The purifier's apparent robustness under the standard (non-adaptive) attack disa
 IEMOCAP is distributed by USC under its own licence and is not included here. Obtain it from the owners.
 Model weights are not included because they were trained on it. 
 
-## Contributors
-Deepali Banka, Soumistha Bhuyan, Suvarna Bhatnagar
-
-Paths in the notebook point to Google Drive and need editing for your setup.
